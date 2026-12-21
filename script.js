@@ -1,0 +1,13 @@
+const menu = document.querySelector('.menu-toggle');
+const nav = document.querySelector('#site-nav');
+const closeMenu = () => {menu.setAttribute('aria-expanded','false');nav.classList.remove('open');menu.setAttribute('aria-label','Open menu');};
+menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);menu.setAttribute('aria-label',open?'Close menu':'Open menu');});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+const toggle=document.querySelector('.case-toggle'),details=document.querySelector('#spendiq-case');
+toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));details.hidden=!open;toggle.querySelector('span').textContent=open?'−':'+';});
+const dialog=document.querySelector('.image-dialog'),screenshot=document.querySelector('.screenshot-button');
+screenshot.addEventListener('click',()=>{if(typeof dialog.showModal==='function')dialog.showModal();else window.open('assets/spendiq.webp','_blank','noopener');});
+document.querySelector('.close-dialog').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+dialog.addEventListener('close',()=>screenshot.focus());
